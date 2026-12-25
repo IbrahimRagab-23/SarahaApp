@@ -1,5 +1,5 @@
 import mongoose, { version } from "mongoose";
-import { GenderEnum, ProviderEnum, RoleEnum } from "../../common/enum/index.js";
+import { GenderEnum, ProviderEnum, RoleEnum, towFactorStatusEnum } from "../../common/enum/index.js";
 
 const userSchema = new mongoose.Schema({
     firstName: { type: String, required: true, trim: true, minLength: 2, maxLength: 25, },
@@ -23,6 +23,11 @@ const userSchema = new mongoose.Schema({
         type: Number,
         enum: Object.values(RoleEnum),
         default: RoleEnum.USER
+    },
+    twoFactorEnabled: {
+        type: Number,
+        enum: Object.values(towFactorStatusEnum),
+        default: towFactorStatusEnum.DISABLED
     },
     provider: {
         type: Number,

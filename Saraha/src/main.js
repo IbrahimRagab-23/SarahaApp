@@ -22,7 +22,7 @@ await bootstrapDB(app, PORT)
 app.set("trust proxy", 1)
 const limiter = generatelimiter({})
 app.use(helmet(),morgan("common"), cors(), 
-limiter, 
+// limiter, 
 express.json())
 app.use("/assets", express.static("./assets"))
 app.use("/Auth", AuthController)

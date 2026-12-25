@@ -6,6 +6,10 @@ export const RoleEnum = {
     USER: 0,
     ADMIN: 1
 }
+export const towFactorStatusEnum = {
+    DISABLED: 0,
+    ENABLED: 1
+}
 export const ProviderEnum = {
     SYSTEM: 1,
     GOOGLE: 0,

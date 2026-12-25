@@ -11,7 +11,8 @@ import { WEB_CLIENT_ID } from "../../config.js";
 import { UserModel } from "../../DB/model/User.model.js";
 import { OAuth2Client } from 'google-auth-library'
 
-const sendEmailOtp = async ({ inputs, subject = EmailEnum.CONFIRM_EMAIL, MaxTrail = 3, blockInSecond = 300, title }) => {
+const sendEmailOtp = 
+async ({ inputs, subject = EmailEnum.CONFIRM_EMAIL, MaxTrail = 3, blockInSecond = 300, title }) => {
     const existOtpTtl = await ttl({ key: otpKey(inputs.email, subject) })
 
     if (existOtpTtl > 0) {
@@ -29,7 +30,7 @@ const sendEmailOtp = async ({ inputs, subject = EmailEnum.CONFIRM_EMAIL, MaxTrai
     if (current == MaxTrail) {
         await expire({ key: otpTrailKey(inputs.email, subject), ttl: blockInSecond })
     }
-    const otpTarilTtl = await ttl({ key: otpTrailKey(inputs.email, subject) })
+    const otpTrialTtl = await ttl({ key: otpTrailKey(inputs.email, subject) })
     emailEvent.emit("sendEmail", {
         recipients: { to: inputs.email },
         subject,
@@ -149,7 +150,7 @@ export const verifyForgotPassword = async (inputs) => {
 export const resetForgotPassword = async (inputs) => {
     const account = await verifyForgotPassword(inputs)
     account.password = await hash(inputs.password)
-    account.changeCredentianlsTime = new Date()
+    account.changeCredentialsTime = new Date()
     await account.save()
     const result = await Promise.all([
         keys({ prefix: otpKey(inputs.email, EmailEnum.FORGET_PASSWORD) }),

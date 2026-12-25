@@ -1,6 +1,6 @@
 import { Router } from "express";
 import { successResponse } from "../../common/utils/index.js";
-import { chickDeleteCachedUser, logout, profile, rotateToken, updateProfile } from "./User.service.js";
+import { chickDeleteCachedUser, logout, profile, rotateToken, towStepVerifiCation, updateProfile } from "./User.service.js";
 import { authentication } from "../../middleware/index.js";
 import { logoutEnum, tokenTypeEnum } from "../../common/enum/index.js";
 import { fileValidation, localFileUpload, uploadMiddleware } from "../../common/utils/multer/index.js";
@@ -70,4 +70,13 @@ router.post("/logout", authentication(), async (req, res, next) => {
     })
 });
 
+router.post("/tow-step-verifiCation",
+    // authentication(),
+async(req,res,next)=>{
+    const data =await towStepVerifiCation(req.user)
+    console.log({data});
+    
+    return   successResponse({ res, statusCode: 200, data })
+
+})
 export default router;

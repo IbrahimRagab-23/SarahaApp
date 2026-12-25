@@ -39,6 +39,7 @@ router.patch("/resend-confirm-email", validation(validators.resendConfirmEmail),
     });
 });
 const loginlimiter = generatelimiter({ limit: 5, ttl: 5 , skipSuccessfulRequests:true})
+
 router.post("/login", loginlimiter, validation(validators.login), async (req, res, next) => {
 
     const data = await login(req.validate.body, `${req.protocol}://${req.host}`)
@@ -94,7 +95,6 @@ router.post("/signup-with-gmail", validation(validators.signupWithGmail), async 
         data
     });
 })
-
 
 
 export default router;

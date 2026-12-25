@@ -1,6 +1,6 @@
 import { logoutEnum } from "../../common/enum/security.enum.js";
 import { ConflictException } from "../../common/exceptions/index.js";
-import { findByIdAndUpdate } from "../../common/repository/index.js"
+import { find, findById, findByIdAndUpdate } from "../../common/repository/index.js"
 import { createCredentials, createRevokToken, createToken, userBaseRevokeTokenKey, } from "../../common/security/index.js";
 import { ACCESS_TOKEN_EXPIRATION } from "../../config.js";
 import { UserModel } from './../../DB/model/index.js';
@@ -37,6 +37,15 @@ export const updateProfile = async (userId, updates) => {
     update: updates
   })
   await chickDeleteCachedUser({ user: userId })
+  return user
+}
+export const towStepVerifiCation = async (userId) => {
+  const user = await find({
+    model: UserModel,
+    id: userId.email,
+  })
+
+
   return user
 }
 
